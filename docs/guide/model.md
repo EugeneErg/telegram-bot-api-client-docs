@@ -58,4 +58,4 @@ The [semantic versioning](https://semver.org/) promise covers:
 
 Everything else is marked `@internal` and may change in any release: Gateway, Mapping, Serialization and the internal classes of Api and Http. PHPStan and IDEs warn when you use them. Public methods of public classes never take or return internal types; an architecture test checks it.
 
-The ports in `Application\Port` are public, but methods are added to them along with new Bot API features. If you implement a port yourself, a minor release may require you to add methods; through `Telegram::create()` this does not concern you.
+The ports in `Application\Port` and the constructors of `Bot`, `ChatActions` and the other application classes are internal too: ports gain methods with every Bot API version. Get these objects from `Telegram`; to replace the transport, pass your own PSR-18 client to `Telegram::create()`; in tests use [`FakeTelegram`](./testing). `Sleeper`, which `Telegram::create()` takes, stays public.
