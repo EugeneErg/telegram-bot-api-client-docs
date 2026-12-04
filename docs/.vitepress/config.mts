@@ -44,6 +44,7 @@ export default defineConfig({
         {
           text: 'Reference',
           items: [
+            { text: 'Limits and broadcasting', link: '/guide/limits' },
             { text: 'Testing your bot', link: '/guide/testing' },
             { text: 'Configuration', link: '/guide/configuration' },
             { text: 'Errors', link: '/guide/errors' },
