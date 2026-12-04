@@ -23,7 +23,7 @@ Telegram answers `429 Too Many Requests` with the time to wait, and the client t
 try {
     $bot->send($message, $chat);
 } catch (TooManyRequestsException $e) {
-    $e->getRetryAfter();   // DateInterval: wait at least this long before sending again
+    $e->getRetryAfter()->seconds;   // wait at least this long before sending again
 }
 ```
 
@@ -45,7 +45,7 @@ $job = $queue->pop();
 try {
     $bot->send(TextMessage::html($news->html), $job->chatId);
 } catch (TooManyRequestsException $e) {
-    $queue->pushLater($job, $e->getRetryAfter());   // Telegram says when
+    $queue->pushLater($job, $e->getRetryAfter()->toInterval());   // Telegram says when
 } catch (ForbiddenException) {
     $subscribers->remove($job->chatId);             // the user blocked the bot: stop sending to them
 } catch (RequestNotSentException) {

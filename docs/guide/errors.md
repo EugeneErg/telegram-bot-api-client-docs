@@ -5,7 +5,7 @@ Every exception implements `Domain\Exception\TelegramExceptionInterface`; tempor
 | Exception | When |
 |---|---|
 | `BadRequestException`, `UnauthorizedException`, `ForbiddenException`, `NotFoundException`, `ConflictException` | the API answered with the matching error code |
-| `TooManyRequestsException` | flood control; `getRetryAfter(): DateInterval` |
+| `TooManyRequestsException` | flood control; `getRetryAfter(): Duration` (`->seconds`, `->toInterval()`) |
 | `ChatMigratedException` | a group became a supergroup; `getMigrateToChatId(): ChatId` |
 | `ServerErrorException` | 5xx |
 | `TransportException` → `RequestNotSentException` | the request never left (DNS, connection, TLS): repeating it is safe |
@@ -24,7 +24,7 @@ By default the client retries nothing and never sleeps: an error is thrown at on
 try {
     $bot->send($message, $chat);
 } catch (TooManyRequestsException $e) {
-    $queue->later($message, $chat, $e->getRetryAfter());   // flood control: try again after this interval
+    $queue->later($message, $chat, $e->getRetryAfter()->toInterval());   // flood control: try again after this interval
 } catch (RequestNotSentException) {
     $bot->send($message, $chat);                            // nothing reached Telegram: safe to repeat
 } catch (DeliveryUnknownException $e) {
