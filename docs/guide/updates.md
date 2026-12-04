@@ -37,6 +37,17 @@ The built-in `ListenerProvider` and `EventDispatcher` are a minimal PSR-14 imple
 
 `LongPolling::listen()` confirms an update only after it has been handled (if handling fails, it comes again) and waits out flood control and temporary errors; `poll()` returns a single batch.
 
+## Updates the model does not cover
+
+An update of a kind this version does not know, or a known kind whose content does not fit the model (a chat member status from a newer Bot API, say), arrives as `UnsupportedUpdate` with the raw data. It never stops the stream: the offset moves on and the updates after it are handled.
+
+```php
+$listeners->listen(UnsupportedUpdate::class, function (UnsupportedUpdate $event) use ($logger): void {
+    // reason is null for an unknown kind, and says what broke for a known one
+    $logger->warning('Unsupported update', ['type' => $event->type, 'reason' => $event->reason, 'data' => $event->data]);
+});
+```
+
 ## Webhooks
 
 ```php
