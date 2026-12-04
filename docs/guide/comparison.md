@@ -14,8 +14,8 @@ How this client differs from the PHP libraries you are most likely to consider. 
 | Objects | domain model: content classes, value objects, enums | typed classes mirroring the API | typed classes mirroring the API | entity classes | magic objects (`__get`, `@property` hints) |
 | API rules checked before the request | yes, in constructors: button kinds, 1–64 byte callback data, album size… | no: fields mirror the API | no: limits are documented, not enforced | no | no |
 | API errors | an exception per error code | a `FailResult` value | an exception | a `ServerResponse` value | an exception |
-| 429 Too Many Requests | retried after `retry_after` | returned with `retryAfter` | not retried; a rate limiter throttles sending | an optional request limiter (needs MySQL) | not retried |
-| 5xx and network errors | retried for reading methods only; `RequestNotSentException` vs `DeliveryUnknownException` tells whether a retry is safe | returned | thrown | returned | thrown |
+| 429 Too Many Requests | thrown with `getRetryAfter()`; retried after it if you opt in | returned with `retryAfter` | not retried; a rate limiter throttles sending | an optional request limiter (needs MySQL) | not retried |
+| 5xx and network errors | thrown; `RequestNotSentException` vs `DeliveryUnknownException` tells whether a retry is safe; opt-in retries for reading methods only | returned | thrown | returned | thrown |
 | HTTP | any PSR-18 client, a built-in cURL one | cURL, native PHP streams, PSR-18, AMPHP (async) | Guzzle | Guzzle | Guzzle |
 | Runtime dependencies | PSR interfaces, `moneyphp/money`, `php-http/discovery` | none | Guzzle, parts of Laravel, a hydrator… | Guzzle, `psr/log` | Guzzle, `illuminate/support`, `league/event` |
 | Handlers, middleware, conversations | no: updates are PSR-14 events | no | yes, plus Laravel and Symfony integrations | commands and conversations (MySQL) | commands, Laravel integration |
@@ -29,7 +29,7 @@ How this client differs from the PHP libraries you are most likely to consider. 
 
 - you want mistakes caught when you build a message, not by a `400 Bad Request` in production;
 - you want a model to program against (`$message->content instanceof Photo`), not arrays or a mirror of the wire format;
-- you care about what happens on failures: what is retried, and whether a message may have been sent twice;
+- you care about what happens on failures: nothing is retried behind your back, and the exception tells you whether a message may have been sent;
 - you already have a framework or a queue and need a client that plugs into it through PSR interfaces.
 
 ## Choose something else if
