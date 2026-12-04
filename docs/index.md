@@ -23,8 +23,8 @@ features:
     details: A button does exactly one thing, callback data is 1–64 bytes, an album holds 2–10 items, a video note cannot be sent by URL. Mistakes fail at construction, before a request is sent.
   - title: Message = envelope + content
     details: $message->content instanceof Text guarantees text. Service events are classes of their own. Whatever the model does not know yet arrives with its raw data instead of being lost.
-  - title: Safe to retry, safe to fail
-    details: 429 is always retried; 5xx and network errors only for reading methods, so a message is never sent twice. RequestNotSentException tells you a retry is safe. The token never reaches logs or exceptions.
+  - title: No hidden waiting
+    details: Nothing is retried unless you ask, and nothing sleeps behind your back. Errors say what happened — RequestNotSentException means a retry is safe — and opt-in retries repeat only what cannot send a message twice. The token never reaches logs or exceptions.
   - title: Standards, not lock-in
     details: Any PSR-18 HTTP client (a cURL one is built in), PSR-3 logging, updates as PSR-14 events. Long polling or webhooks.
   - title: Strictly checked

@@ -17,7 +17,7 @@ $bot->send(
 - **Nothing is lost.** What the model does not cover yet arrives as `UnsupportedContent` or `UnsupportedUpdate` with the raw data; variants from newer API versions come as `Unknown*`.
 - **Completeness under control.** A coverage registry lists every field of every type and method of the Bot API with its status. A new field in the API fails the build until it gets one, and a daily workflow opens a pull request when Telegram publishes a new version.
 - **Short, but never ambiguous.** A primitive is accepted only where it has one meaning: an `int` recipient is a chat id, a string in a text is plain text, a string in a button is a URL or callback data. A username, a file, markup or a duration needs its value object.
-- **Reliable.** 429 is always retried, 5xx and network errors only for reading methods, so nothing is sent twice. The token never reaches logs or exceptions.
+- **No hidden waiting.** Nothing is retried unless you ask: errors are thrown at once with what you need to decide, and `RequestNotSentException` tells you a retry is safe. Opt-in retries repeat only what cannot send a message twice. The token never reaches logs or exceptions.
 
 How it compares with phptg/bot-api, Nutgram, php-telegram-bot/core and irazasyed/telegram-bot-sdk, row by row: [Comparison](/guide/comparison).
 
