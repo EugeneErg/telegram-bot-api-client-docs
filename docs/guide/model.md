@@ -50,12 +50,11 @@ The dependency rule (Domain ← Application ← Infrastructure) is checked by a 
 
 ## Public API and compatibility
 
-The [semantic versioning](https://semver.org/) promise covers:
+The project follows [semantic versioning](https://semver.org/). From 1.0, a minor or patch release never breaks code that uses the public API:
 
-- `Telegram` and everything in `Domain` and `Application`;
-- `Infrastructure\Exception` (the exceptions you catch), `Infrastructure\Event` (PSR-14), `Infrastructure\Http\CurlHttpClient`, `Infrastructure\Api\WebhookReplyEncoder`, `Infrastructure\SystemSleeper`;
-- `Infrastructure\Raw`, through `$telegram->raw()`; these classes mirror the Bot API one to one and change with it.
+- **Public:** `Telegram`, everything in `Domain` and `Application` that is not marked `@internal`, the exceptions in `Infrastructure\Exception`, `Infrastructure\Event` (PSR-14), `Infrastructure\Http\CurlHttpClient`, `Infrastructure\Api\WebhookReplyEncoder`, `Infrastructure\SystemSleeper` and the [testing kit](./testing).
+- **Internal** (`@internal`; PHPStan and IDEs warn when you use it): the ports in `Application\Port`, the constructors of `Bot`, `ChatActions` and the other application classes, and Gateway, Mapping and Serialization. Get these objects from `Telegram`; to replace the transport, pass your own PSR-18 client to `Telegram::create()`; in tests use `FakeTelegram`.
+- **`Infrastructure\Raw`**, reached through `$telegram->raw()`, mirrors the Bot API one to one and changes when Telegram changes it, in minor releases.
+- **New Bot API versions** arrive in minor releases: new methods, new optional parameters at the end, new classes. Variants from a newer API than the library knows arrive as `Unknown*`, `UnsupportedContent` or `UnsupportedUpdate`, so an update from Telegram never breaks a running bot.
 
-Everything else is marked `@internal` and may change in any release: Gateway, Mapping, Serialization and the internal classes of Api and Http. PHPStan and IDEs warn when you use them. Public methods of public classes never take or return internal types; an architecture test checks it.
-
-The ports in `Application\Port` and the constructors of `Bot`, `ChatActions` and the other application classes are internal too: ports gain methods with every Bot API version. Get these objects from `Telegram`; to replace the transport, pass your own PSR-18 client to `Telegram::create()`; in tests use [`FakeTelegram`](./testing). `Sleeper`, which `Telegram::create()` takes, stays public.
+Public methods of public classes never take or return internal types; an architecture test checks it. Every pull request is compared with the latest release by [Roave BackwardCompatibilityCheck](https://github.com/Roave/BackwardCompatibilityCheck): a break fails the build unless it is deliberate and labelled, and then the next release is a major one. Before 1.0 such breaks go into minor releases, each with an upgrade section in the [changelog](https://github.com/EugeneErg/TelegramBotApiClient/blob/master/CHANGELOG.md).
