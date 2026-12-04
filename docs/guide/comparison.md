@@ -16,8 +16,8 @@ How this client differs from the PHP libraries you are most likely to consider. 
 | API errors | an exception per error code | a `FailResult` value | an exception | a `ServerResponse` value | an exception |
 | 429 Too Many Requests | thrown with `getRetryAfter()`; retried after it if you opt in | returned with `retryAfter` | not retried; a rate limiter throttles sending | an optional request limiter (needs MySQL) | not retried |
 | 5xx and network errors | thrown; `RequestNotSentException` vs `DeliveryUnknownException` tells whether a retry is safe; opt-in retries for reading methods only | returned | thrown | returned | thrown |
-| HTTP | any PSR-18 client, a built-in cURL one | cURL, native PHP streams, PSR-18, AMPHP (async) | Guzzle | Guzzle | Guzzle |
-| Runtime dependencies | PSR interfaces, `moneyphp/money`, `php-http/discovery` | none | Guzzle, parts of Laravel, a hydrator… | Guzzle, `psr/log` | Guzzle, `illuminate/support`, `league/event` |
+| HTTP | any PSR-18 client, a built-in cURL one; asynchronous with a fiber-based PSR-18 client (AMPHP, ReactPHP) | cURL, native PHP streams, PSR-18, AMPHP (async) | Guzzle | Guzzle | Guzzle |
+| Runtime dependencies | PSR interfaces and `php-http/discovery` (finds the HTTP client you have) | none | Guzzle, parts of Laravel, a hydrator… | Guzzle, `psr/log` | Guzzle, `illuminate/support`, `league/event` |
 | Handlers, middleware, conversations | no: updates are PSR-14 events | no | yes, plus Laravel and Symfony integrations | commands and conversations (MySQL) | commands, Laravel integration |
 | Tools for testing your bot | yes (`FakeTelegram`) | no | yes (`FakeNutgram`) | no | no |
 | Mini App `initData` validation | yes, with a required maximum age | no | yes | no | no |
