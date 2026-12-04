@@ -23,7 +23,7 @@ $listeners->listen(InlineQueryReceived::class, function (InlineQueryReceived $e)
 - What is sent when a result is chosen uses the same types as `send()`: `TextMessage`, `LocationMessage`, `VenueMessage`, `ContactMessage` or `InvoiceMessage`. Anything else (`PhotoMessage` and the like) cannot be passed here: the parameter type forbids it.
 - `InlineAnswer` checks Telegram's limits: at most 50 results, unique ids, an offset of 1–64 bytes.
 - A chosen result is the `InlineResultChosen` event (enable inline feedback in @BotFather).
-- Mini Apps: `$bot->answerWebAppQuery($queryId, $result)` and `$bot->savePreparedInlineMessage($user, $result, allowUsers: true)`.
+- Mini Apps: check their launch data first (see [Mini Apps](/guide/mini-apps)), then `$bot->answerWebAppQuery($queryId, $result)` and `$bot->savePreparedInlineMessage($user, $result, allowUsers: true)`.
 
 ## Guest messages
 

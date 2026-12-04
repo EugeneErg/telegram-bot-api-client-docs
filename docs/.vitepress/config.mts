@@ -34,6 +34,7 @@ export default defineConfig({
             { text: 'Receiving updates', link: '/guide/updates' },
             { text: 'Chats and users', link: '/guide/chats' },
             { text: 'Inline mode', link: '/guide/inline' },
+            { text: 'Mini Apps', link: '/guide/mini-apps' },
             { text: 'Payments, stars and gifts', link: '/guide/payments' },
             { text: 'Business accounts', link: '/guide/business' },
             { text: 'Bot settings', link: '/guide/bot-settings' },
