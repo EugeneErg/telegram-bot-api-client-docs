@@ -20,7 +20,7 @@ How this client differs from the PHP libraries you are most likely to consider. 
 | Runtime dependencies | PSR interfaces, `moneyphp/money`, `php-http/discovery` | none | Guzzle, parts of Laravel, a hydrator… | Guzzle, `psr/log` | Guzzle, `illuminate/support`, `league/event` |
 | Handlers, middleware, conversations | no: updates are PSR-14 events | no | yes, plus Laravel and Symfony integrations | commands and conversations (MySQL) | commands, Laravel integration |
 | Tools for testing your bot | no | no | yes (`FakeNutgram`) | no | no |
-| Mini App `initData` and Login Widget validation | no | no | yes | no | no |
+| Mini App `initData` validation | yes, with a required maximum age | no | yes | no | no |
 | Static analysis | PHPStan max with strict rules | PHPStan max, mutation testing | PHPStan level 5 | PHPStan level 5 | none configured |
 | Minimum PHP | 8.2 | 8.2 | 8.4 | 8.1 | 8.0 |
 | License | MIT | BSD-3-Clause | MIT | MIT | BSD-3-Clause |
