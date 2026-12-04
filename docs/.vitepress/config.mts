@@ -44,6 +44,7 @@ export default defineConfig({
         {
           text: 'Reference',
           items: [
+            { text: 'Testing your bot', link: '/guide/testing' },
             { text: 'Configuration', link: '/guide/configuration' },
             { text: 'Errors', link: '/guide/errors' },
             { text: 'Model and architecture', link: '/guide/model' },

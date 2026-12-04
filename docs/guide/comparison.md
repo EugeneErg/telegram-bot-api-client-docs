@@ -19,7 +19,7 @@ How this client differs from the PHP libraries you are most likely to consider. 
 | HTTP | any PSR-18 client, a built-in cURL one | cURL, native PHP streams, PSR-18, AMPHP (async) | Guzzle | Guzzle | Guzzle |
 | Runtime dependencies | PSR interfaces, `moneyphp/money`, `php-http/discovery` | none | Guzzle, parts of Laravel, a hydrator… | Guzzle, `psr/log` | Guzzle, `illuminate/support`, `league/event` |
 | Handlers, middleware, conversations | no: updates are PSR-14 events | no | yes, plus Laravel and Symfony integrations | commands and conversations (MySQL) | commands, Laravel integration |
-| Tools for testing your bot | no | no | yes (`FakeNutgram`) | no | no |
+| Tools for testing your bot | yes (`FakeTelegram`) | no | yes (`FakeNutgram`) | no | no |
 | Mini App `initData` validation | yes, with a required maximum age | no | yes | no | no |
 | Static analysis | PHPStan max with strict rules | PHPStan max, mutation testing | PHPStan level 5 | PHPStan level 5 | none configured |
 | Minimum PHP | 8.2 | 8.2 | 8.4 | 8.1 | 8.0 |
@@ -34,7 +34,7 @@ How this client differs from the PHP libraries you are most likely to consider. 
 
 ## Choose something else if
 
-- **You want a framework.** Handlers, middleware, conversations, a fake bot for tests and ready integrations with Laravel and Symfony are what [Nutgram](https://nutgram.dev/) is for; this client stops at sending, receiving and modelling.
+- **You want a framework.** Handlers, middleware, conversations and ready integrations with Laravel and Symfony are what [Nutgram](https://nutgram.dev/) is for; this client stops at sending, receiving and modelling.
 - **You want the API exactly as documented, with zero dependencies, or asynchronously.** [phptg/bot-api](https://github.com/phptg/bot-api) mirrors the Bot API one to one, depends on nothing and has an AMPHP transport; it keeps up with new Bot API versions as quickly as this client does.
 - **You need maturity.** This client is at 0.x and has no large users yet; the others have years of production use behind them.
 
