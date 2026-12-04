@@ -19,6 +19,8 @@ $bot->send(
 - **Short, but never ambiguous.** A primitive is accepted only where it has one meaning: an `int` recipient is a chat id, a string in a text is plain text, a string in a button is a URL or callback data. A username, a file, markup or a duration needs its value object.
 - **Reliable.** 429 is always retried, 5xx and network errors only for reading methods, so nothing is sent twice. The token never reaches logs or exceptions.
 
+How it compares with phptg/bot-api, Nutgram, php-telegram-bot/core and irazasyed/telegram-bot-sdk, row by row: [Comparison](/guide/comparison).
+
 ## When not to use it
 
 - **You only need one or two calls.** A `curl` to `sendMessage` is shorter than any library.

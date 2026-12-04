@@ -1,0 +1,55 @@
+---
+aside: false
+pageClass: comparison-page
+---
+
+# Comparison
+
+How this client differs from the PHP libraries you are most likely to consider. Everything below was checked in their source code, not taken from their readmes, **as of December 4, 2026**. Libraries change, so check the links before you decide; corrections are welcome as a pull request.
+
+| | **This client** | [phptg/bot-api](https://github.com/phptg/bot-api) | [Nutgram](https://github.com/nutgram/nutgram) | [php-telegram-bot/core](https://github.com/php-telegram-bot/core) | [irazasyed/telegram-bot-sdk](https://github.com/irazasyed/telegram-bot-sdk) |
+|---|---|---|---|---|---|
+| What it is | a client with a domain model | a client, typed 1:1 with the API | a bot framework | a bot framework | an SDK, Laravel-oriented |
+| Bot API version | 10.5 | 10.5 | 10.5 | 7.1 (declared) | not declared; no dedicated methods after 7.0 (`sendPaidMedia`, `sendGift`, checklists…) |
+| Objects | domain model: content classes, value objects, enums | typed classes mirroring the API | typed classes mirroring the API | entity classes | magic objects (`__get`, `@property` hints) |
+| API rules checked before the request | yes, in constructors: button kinds, 1–64 byte callback data, album size… | no: fields mirror the API | no: limits are documented, not enforced | no | no |
+| API errors | an exception per error code | a `FailResult` value | an exception | a `ServerResponse` value | an exception |
+| 429 Too Many Requests | retried after `retry_after` | returned with `retryAfter` | not retried; a rate limiter throttles sending | an optional request limiter (needs MySQL) | not retried |
+| 5xx and network errors | retried for reading methods only; `RequestNotSentException` vs `DeliveryUnknownException` tells whether a retry is safe | returned | thrown | returned | thrown |
+| HTTP | any PSR-18 client, a built-in cURL one | cURL, native PHP streams, PSR-18, AMPHP (async) | Guzzle | Guzzle | Guzzle |
+| Runtime dependencies | PSR interfaces, `moneyphp/money`, `php-http/discovery` | none | Guzzle, parts of Laravel, a hydrator… | Guzzle, `psr/log` | Guzzle, `illuminate/support`, `league/event` |
+| Handlers, middleware, conversations | no: updates are PSR-14 events | no | yes, plus Laravel and Symfony integrations | commands and conversations (MySQL) | commands, Laravel integration |
+| Tools for testing your bot | no | no | yes (`FakeNutgram`) | no | no |
+| Mini App `initData` and Login Widget validation | no | no | yes | no | no |
+| Static analysis | PHPStan max with strict rules | PHPStan max, mutation testing | PHPStan level 5 | PHPStan level 5 | none configured |
+| Minimum PHP | 8.2 | 8.2 | 8.4 | 8.1 | 8.0 |
+| License | MIT | BSD-3-Clause | MIT | MIT | BSD-3-Clause |
+
+## Choose this client if
+
+- you want mistakes caught when you build a message, not by a `400 Bad Request` in production;
+- you want a model to program against (`$message->content instanceof Photo`), not arrays or a mirror of the wire format;
+- you care about what happens on failures: what is retried, and whether a message may have been sent twice;
+- you already have a framework or a queue and need a client that plugs into it through PSR interfaces.
+
+## Choose something else if
+
+- **You want a framework.** Handlers, middleware, conversations, a fake bot for tests and ready integrations with Laravel and Symfony are what [Nutgram](https://nutgram.dev/) is for; this client stops at sending, receiving and modelling.
+- **You want the API exactly as documented, with zero dependencies, or asynchronously.** [phptg/bot-api](https://github.com/phptg/bot-api) mirrors the Bot API one to one, depends on nothing and has an AMPHP transport; it keeps up with new Bot API versions as quickly as this client does.
+- **You need maturity.** This client is at 0.x and has no large users yet; the others have years of production use behind them.
+
+<style>
+.comparison-page .VPDoc .container,
+.comparison-page .VPDoc .content,
+.comparison-page .VPDoc .content-container {
+  max-width: 100% !important;
+}
+.comparison-page .vp-doc table {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.comparison-page .vp-doc th,
+.comparison-page .vp-doc td {
+  padding: 6px 10px;
+}
+</style>

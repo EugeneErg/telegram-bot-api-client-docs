@@ -23,6 +23,7 @@ export default defineConfig({
           text: 'Introduction',
           items: [
             { text: 'Why this client', link: '/guide/why' },
+            { text: 'Comparison', link: '/guide/comparison' },
             { text: 'Getting started', link: '/guide/getting-started' },
           ],
         },
