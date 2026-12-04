@@ -21,7 +21,9 @@ How this client differs from the PHP libraries you are most likely to consider. 
 | Handlers, middleware, conversations | no: updates are PSR-14 events | no | yes, plus Laravel and Symfony integrations | commands and conversations (MySQL) | commands, Laravel integration |
 | Tools for testing your bot | yes (`FakeTelegram`) | no | yes (`FakeNutgram`) | no | no |
 | Mini App `initData` validation | yes, with a required maximum age | no | yes | no | no |
-| Static analysis | PHPStan max with strict rules | PHPStan max, mutation testing | PHPStan level 5 | PHPStan level 5 | none configured |
+| Static analysis | PHPStan max with strict rules | PHPStan max | PHPStan level 5 | PHPStan level 5 | none configured |
+| Mutation testing | nightly, at least 89% of covered mutants killed | yes, 100% of covered mutants killed | no | no | no |
+| Compatibility | 0.10; from 1.0 semver, every pull request checked against the last release (Roave BC check), `@internal` marks what is not covered | 0.25: still 0.x, any minor release may break | 5.x, semver | 0.85: still 0.x, breaks listed in a wiki | 3.16, "rarely" breaks |
 | Minimum PHP | 8.2 | 8.2 | 8.4 | 8.1 | 8.0 |
 | License | MIT | BSD-3-Clause | MIT | MIT | BSD-3-Clause |
 
@@ -36,7 +38,7 @@ How this client differs from the PHP libraries you are most likely to consider. 
 
 - **You want a framework.** Handlers, middleware, conversations and ready integrations with Laravel and Symfony are what [Nutgram](https://nutgram.dev/) is for; this client stops at sending, receiving and modelling.
 - **You want the API exactly as documented, with zero dependencies, or asynchronously.** [phptg/bot-api](https://github.com/phptg/bot-api) mirrors the Bot API one to one, depends on nothing and has an AMPHP transport; it keeps up with new Bot API versions as quickly as this client does.
-- **You need maturity.** This client is at 0.x and has no large users yet; the others have years of production use behind them.
+- **You need maturity.** This client is young and has no large users yet; Nutgram, php-telegram-bot and the Telegram Bot SDK have years of production use behind them.
 
 <style>
 .comparison-page .VPDoc .container,
