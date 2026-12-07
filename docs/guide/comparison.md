@@ -22,8 +22,8 @@ How this client differs from the PHP libraries you are most likely to consider. 
 | Tools for testing your bot | yes (`FakeTelegram`) | no | yes (`FakeNutgram`) | no | no |
 | Mini App `initData` validation | yes, with a required maximum age | no | yes | no | no |
 | Static analysis | PHPStan max with strict rules | PHPStan max | PHPStan level 5 | PHPStan level 5 | none configured |
-| Mutation testing | nightly, at least 89% of covered mutants killed | yes, 100% of covered mutants killed | no | no | no |
-| Compatibility | 0.10; from 1.0 semver, every pull request checked against the last release (Roave BC check), `@internal` marks what is not covered | 0.25: still 0.x, any minor release may break | 5.x, semver | 0.85: still 0.x, breaks listed in a wiki | 3.16, "rarely" breaks |
+| Mutation testing | nightly, 100% of mutants killed (the build fails below that); the few that cannot change behaviour are marked in the code with the reason | yes, 100% of covered mutants killed | no | no | no |
+| Compatibility | 0.12; from 1.0 semver, every pull request checked against the last release (Roave BC check), `@internal` marks what is not covered | 0.25: still 0.x, any minor release may break | 5.x, semver | 0.85: still 0.x, breaks listed in a wiki | 3.16, "rarely" breaks |
 | Minimum PHP | 8.2 | 8.2 | 8.4 | 8.1 | 8.0 |
 | License | MIT | BSD-3-Clause | MIT | MIT | BSD-3-Clause |
 
