@@ -1,25 +1,24 @@
 # Payments, stars and gifts
 
-Amounts are `Money` from `moneyphp/money`: Telegram passes amounts in the smallest units of a currency, exactly what `Money` stores. Stars are `Stars::amount(250)`.
+Amounts are `Money`: an integer in the smallest units of a currency, as Telegram passes them (`Money::of(1990, 'EUR')` is €19.90), with its `Currency`. Amounts in different currencies cannot be added or compared. Stars are `Stars::amount(250)`, TON is `Ton::nanotons()`.
 
 ```php
-use EugeneErg\TelegramBotApiClient\Domain\Payment\{StarsInvoice, ProviderInvoice, LabeledPrice, ShippingOption};
+use EugeneErg\TelegramBotApiClient\Domain\Payment\{StarsInvoice, ProviderInvoice, LabeledPrice, Money, ShippingOption};
 use EugeneErg\TelegramBotApiClient\Domain\Message\Outgoing\InvoiceMessage;
-use Money\Money;
 
 // Digital goods for Telegram Stars
 $bot->send(new InvoiceMessage(StarsInvoice::create('Premium', 'A month of premium', 'premium-42', 250)), 42);
 $link = $bot->createSubscriptionLink(StarsInvoice::create('Club', 'Subscription', 'club-42', 100));
 
 // Payment through a provider
-$invoice = ProviderInvoice::create($providerToken, 'T-shirt', 'Black, M', 'order-42', new LabeledPrice('T-shirt', Money::EUR(1990)))
+$invoice = ProviderInvoice::create($providerToken, 'T-shirt', 'Black, M', 'order-42', new LabeledPrice('T-shirt', Money::of(1990, 'EUR')))
     ->requestShippingAddress(flexiblePrice: true)
-    ->withTips(Money::EUR(500), Money::EUR(100), Money::EUR(200));
+    ->withTips(Money::of(500, 'EUR'), Money::of(100, 'EUR'), Money::of(200, 'EUR'));
 $bot->send(new InvoiceMessage($invoice), 42);
 
 // Answers
 $listeners
-    ->listen(ShippingQueryReceived::class, fn($e) => $bot->answerShippingQuery($e->query, new ShippingOption('express', 'Courier', new LabeledPrice('Delivery', Money::EUR(500)))))
+    ->listen(ShippingQueryReceived::class, fn($e) => $bot->answerShippingQuery($e->query, new ShippingOption('express', 'Courier', new LabeledPrice('Delivery', Money::of(500, 'EUR')))))
     ->listen(PreCheckoutQueryReceived::class, fn($e) => $inStock ? $bot->approveCheckout($e->query) : $bot->rejectCheckout($e->query, 'Sold out'));
 ```
 

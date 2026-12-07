@@ -6,7 +6,7 @@
 composer require eugeneerg/telegram-bot-api-client
 ```
 
-PHP 8.2+ with `ext-json`, `ext-mbstring` and `ext-bcmath` (for `moneyphp/money`). The built-in HTTP client needs `ext-curl`; without it any PSR-18 client works (Guzzle, Symfony HttpClient), found by `php-http/discovery`.
+PHP 8.2+ with `ext-json` and `ext-mbstring`. The built-in HTTP client needs `ext-curl`; without it any PSR-18 client works (Guzzle, Symfony HttpClient), found by `php-http/discovery`.
 
 Get a token from [@BotFather](https://t.me/BotFather) and keep it out of your code, for example in an environment variable.
 
