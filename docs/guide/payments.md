@@ -19,7 +19,7 @@ $bot->send(new InvoiceMessage($invoice), 42);
 // Answers
 $listeners
     ->listen(ShippingQueryReceived::class, fn($e) => $bot->answerShippingQuery($e->query, new ShippingOption('express', 'Courier', new LabeledPrice('Delivery', Money::of(500, 'EUR')))))
-    ->listen(PreCheckoutQueryReceived::class, fn($e) => $inStock ? $bot->approveCheckout($e->query) : $bot->rejectCheckout($e->query, 'Sold out'));
+    ->listen(PreCheckoutQueryReceived::class, fn($e) => $inStock ? $bot->approveCheckout($e->query) : $bot->declineCheckout($e->query, 'Sold out'));
 ```
 
 - `StarsInvoice` and `ProviderInvoice` are different types: an invoice in stars has no contact or shipping requests, tips or flexible price, because Telegram ignores them for stars.

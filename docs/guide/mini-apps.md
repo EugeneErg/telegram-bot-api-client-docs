@@ -32,7 +32,7 @@ $data = InitDataValidator::forThirdParty($botId)->validate($initData, maxAge: Du
 - `chat` (`WebAppChat`), `chatType` (`WebAppChatType`) and `chatInstance`;
 - `queryId`, to answer with `Bot::answerWebAppQuery()`, and `canSendAfter`;
 - `joinRequestQueryId`, when the Mini App was opened for a join request: decide it with `Bot::decideJoinRequest()`;
-- `startParam` and `authDate`;
+- `startParam` and `authenticatedAt`;
 - `fields`, every received field as is, including those this version does not know yet.
 
 A kind of chat Telegram adds later does not make genuine data invalid: `chatType` is then `null`, and the value stays in `fields`.

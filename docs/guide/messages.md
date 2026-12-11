@@ -119,7 +119,7 @@ use EugeneErg\TelegramBotApiClient\Domain\Message\Ephemeral\{Ephemeral, Ephemera
 
 $sent = $bot->send(TextMessage::plain('Just for you'), $groupId, options: (new SendOptions())->ephemeral(Ephemeral::for($user)));
 
-// an answer to a button press that only the presser sees (the query still needs answerCallback)
+// an answer to a button press that only the presser sees (the query still needs answerCallbackQuery)
 $bot->send(TextMessage::plain('Got it'), $groupId, options: (new SendOptions())->ephemeral(Ephemeral::answering($query, replaceMessage: true)));
 
 $target = EphemeralMessage::of($sent, $user);   // Telegram does not return the receiver: name it
@@ -208,7 +208,7 @@ $bot->setGameScore($gameMessage, $user, 120);            // the high score table
 $top = $bot->gameHighScores($gameMessage, $user);
 ```
 
-Pressing a game button is a `CallbackQuery` with a `GameRequest` in its `payload`; answer with `answerCallback($query, url: $gameUrl)`.
+Pressing a game button is a `CallbackQuery` with a `GameRequest` in its `payload`; answer with `answerCallbackQuery($query, url: $gameUrl)`.
 
 ## Checklists
 

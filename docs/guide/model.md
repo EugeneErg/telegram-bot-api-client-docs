@@ -52,7 +52,7 @@ The dependency rule (Domain ← Application ← Infrastructure) is checked by a 
 
 The project follows [semantic versioning](https://semver.org/). From 1.0, a minor or patch release never breaks code that uses the public API:
 
-- **Public:** `Telegram`, everything in `Domain` and `Application` that is not marked `@internal`, the exceptions in `Infrastructure\Exception`, `Infrastructure\Event` (PSR-14), `Infrastructure\Http\CurlHttpClient`, `Infrastructure\Api\WebhookReplyEncoder`, `Infrastructure\SystemSleeper` and the [testing kit](./testing).
+- **Public:** `Telegram`, everything in `Domain` and `Application` that is not marked `@internal`, the exceptions in `Exception`, `Infrastructure\Event` (PSR-14), `Infrastructure\Http\CurlHttpClient`, `Infrastructure\Api\WebhookReplyEncoder`, `Infrastructure\SystemSleeper` and the [testing kit](./testing).
 - **Internal** (`@internal`; PHPStan and IDEs warn when you use it): the ports in `Application\Port`, the constructors of `Bot`, `ChatActions` and the other application classes, and Gateway, Mapping and Serialization. Get these objects from `Telegram`; to replace the transport, pass your own PSR-18 client to `Telegram::create()`; in tests use `FakeTelegram`.
 - **`Infrastructure\Raw`**, reached through `$telegram->raw()`, mirrors the Bot API one to one and changes when Telegram changes it, in minor releases.
 - **New Bot API versions** arrive in minor releases: new methods, new optional parameters at the end, new classes. Variants from a newer API than the library knows arrive as `Unknown*`, `UnsupportedContent` or `UnsupportedUpdate`, so an update from Telegram never breaks a running bot.
