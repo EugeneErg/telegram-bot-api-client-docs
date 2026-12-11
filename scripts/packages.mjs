@@ -23,6 +23,12 @@ export const groups = [
         name: 'eugeneerg/telegram-bot-api-client-symfony',
         summary: 'Symfony bundle: the bot as a service, updates as Symfony events, a webhook route and console commands.',
       },
+      {
+        slug: 'telegram-bot-api-client-laravel',
+        repo: 'telegram-bot-api-client-laravel',
+        name: 'eugeneerg/telegram-bot-api-client-laravel',
+        summary: 'Laravel integration: the bot as a service, updates as Laravel events, a webhook route and Artisan commands.',
+      },
     ],
   },
 ];
