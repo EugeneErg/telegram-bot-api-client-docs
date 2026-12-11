@@ -6,7 +6,7 @@ This client moves those rules into the types:
 
 ```php
 $bot->send(
-    new PhotoMessage(LocalFile::fromPath('/tmp/cat.jpg'), MessageText::html('<b>Cat</b>'), hasSpoiler: true),
+    new PhotoMessage(LocalFile::fromPath('/tmp/cat.jpg'), MessageText::html('<b>Cat</b>'), spoiler: true),
     to: 42,
     markup: InlineKeyboard::singleButton(new CallbackButton('More', 'more')),
 );

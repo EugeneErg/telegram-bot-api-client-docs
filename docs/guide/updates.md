@@ -20,7 +20,7 @@ $listeners = (new ListenerProvider())
     })
     ->listen(CallbackQueryReceived::class, function (CallbackQueryReceived $event) use ($bot): void {
         $bot->editText($event->query->message(), 'Pressed');   // the message with the button, in a chat or inline
-        $bot->answerCallback($event->query);
+        $bot->answerCallbackQuery($event->query);
     });
 
 (new UpdateDispatcher(new EventDispatcher($listeners)))->dispatchAll(

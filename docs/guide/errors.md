@@ -1,6 +1,6 @@
 # Errors
 
-Every exception implements `Domain\Exception\TelegramExceptionInterface`; temporary ones also implement `RetryableExceptionInterface`.
+Every exception implements `Exception\TelegramExceptionInterface`; temporary ones also implement `RetryableExceptionInterface`.
 
 | Exception | When |
 |---|---|
