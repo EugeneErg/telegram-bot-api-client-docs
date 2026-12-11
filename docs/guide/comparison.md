@@ -18,7 +18,7 @@ How this client differs from the PHP libraries you are most likely to consider. 
 | 5xx and network errors | thrown; `RequestNotSentException` vs `DeliveryUnknownException` tells whether a retry is safe; opt-in retries for reading methods only | returned | thrown | returned | thrown |
 | HTTP | any PSR-18 client, a built-in cURL one; asynchronous with a fiber-based PSR-18 client (AMPHP, ReactPHP) | cURL, native PHP streams, PSR-18, AMPHP (async) | Guzzle | Guzzle | Guzzle |
 | Runtime dependencies | PSR interfaces and `php-http/discovery` (finds the HTTP client you have) | none | Guzzle, parts of Laravel, a hydrator… | Guzzle, `psr/log` | Guzzle, `illuminate/support`, `league/event` |
-| Handlers, middleware, conversations | no: updates are PSR-14 events | no | yes, plus Laravel and Symfony integrations | commands and conversations (MySQL) | commands, Laravel integration |
+| Handlers, middleware, conversations | no: updates are PSR-14 events; a [Symfony bundle](/packages/telegram-bot-api-client-symfony) dispatches them to Symfony listeners | no | yes, plus Laravel and Symfony integrations | commands and conversations (MySQL) | commands, Laravel integration |
 | Tools for testing your bot | yes (`FakeTelegram`) | no | yes (`FakeNutgram`) | no | no |
 | Mini App `initData` validation | yes, with a required maximum age | no | yes | no | no |
 | Static analysis | PHPStan max with strict rules | PHPStan max | PHPStan level 5 | PHPStan level 5 | none configured |
@@ -36,7 +36,7 @@ How this client differs from the PHP libraries you are most likely to consider. 
 
 ## Choose something else if
 
-- **You want a framework.** Handlers, middleware, conversations and ready integrations with Laravel and Symfony are what [Nutgram](https://nutgram.dev/) is for; this client stops at sending, receiving and modelling.
+- **You want a framework.** Handlers, middleware and conversations are what [Nutgram](https://nutgram.dev/) is for, and it integrates with Laravel too; this client stops at sending, receiving and modelling, and its [Symfony bundle](/packages/telegram-bot-api-client-symfony) only wires those into Symfony.
 - **You want the API exactly as documented, with zero dependencies, or asynchronously.** [phptg/bot-api](https://github.com/phptg/bot-api) mirrors the Bot API one to one, depends on nothing and has an AMPHP transport; it keeps up with new Bot API versions as quickly as this client does.
 - **You need maturity.** This client is young and has no large users yet; Nutgram, php-telegram-bot and the Telegram Bot SDK have years of production use behind them.
 
